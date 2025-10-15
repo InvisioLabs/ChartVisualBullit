@@ -1,0 +1,4 @@
+capabilities.json
+src/components/Landing.tsx
+style/visual.less
+assets/landing.png

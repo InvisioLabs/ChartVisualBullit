@@ -1,0 +1,23 @@
+{
+    "visual": {
+      "name": "BulletChart",
+      "displayName": "Bullet Chart",
+      "guid": "BulletChart2DD35849B16241149444116BDA3A29B6",
+      "visualClassName": "Visual",
+      "version": "1.0.0.0",
+      "description": "Custom Bullet Chart visual",
+      "supportUrl": "https://www.impacts4.com/support",
+      "gitHubUrl": "https://github.com/invisolabs/BulletChart"
+    },
+    "apiVersion": "5.11.0",
+    "author": { "name": "Quinten Wessels", "email": "Q.Wessels@invisolabs.com" },
+    "assets": { "icon": "assets/icon.png", "thumbnail": "assets/thumbnail.png", "landing": "assets/landing.png" },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [
+      "stringResources/en-US/resources.resjson",
+      "stringResources/nl-NL/resources.resjson"
+    ]
+  }

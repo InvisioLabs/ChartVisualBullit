@@ -1,0 +1,6 @@
+<div class="pc" role="group" aria-labelledby="pc-title">
+  <header class="pc-head">
+    <h2 id="pc-title" class="pc-title">ACT vs COMP per maand</h2>
+  </header>
+  <div id="pc-grid" class="pc-grid"></div>
+</div>

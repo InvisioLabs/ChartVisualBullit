@@ -1,0 +1,17 @@
+{
+		"version": "1.0.0.0",
+		"author": {"name":"Quinten Wessels","email":"Q.Wessels@invisolabs.com"},
+		"resources": [
+			{
+				"resourceId": "rId0",
+				"sourceType": 5,
+				"file": "resources/KpiVisualPill2DD35849B16241149444116BDA3A29B6.pbiviz.json"
+			}
+		],
+		"visual": {"name":"KpiVisualPill","displayName":"KpiVisualPill","guid":"KpiVisualPill2DD35849B16241149444116BDA3A29B6","visualClassName":"Visual","version":"1.0.0.0","description":"Custom KPI pill visual","supportUrl":"https://www.impacts4.com/support","gitHubUrl":"https://github.com/invisolabs/KpiVisualPill"},
+		"metadata": {
+			"pbivizjson": {
+				"resourceId": "rId0"
+			}
+		}
+	}

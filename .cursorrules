@@ -1,0 +1,7 @@
+# Aggregated from LOCKS/*.include.txt:
+- capabilities.json
+- src/components/landing.tsx
+- src/visual.ts
+- style/visual.less
+- tsconfig.json
+- pbiviz.json

@@ -1,0 +1,70 @@
+:root{
+  --ink:#222; --pos:#2e7d32; --neg:#d32f2f;
+
+  /* layout */
+  --gap:12px;                        /* basis gap (fallback) */
+  --pill-h:clamp(160px,32vh,280px);
+  --bar-side:32%;
+  --lh:14px;                         /* label-regelhoogte */
+  --lbl-gap:12px;                    /* afstand labels t.o.v. pill-rand */
+  --axis-gap:18px;                   /* ruimte boven maandlabel */
+}
+
+/* container-units voor breedte + hoogte (cqw/cqh) */
+.pc{ width:100%; max-width:1100px; margin:0 auto; container-type:size; }
+
+*{ box-sizing:border-box }
+body{ margin:0; padding:16px; color:var(--ink);
+      font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff }
+
+.pc-head{ display:flex; justify-content:center; margin-bottom:8px }
+.pc-title{ margin:0; font-size:14px; font-weight:700; color:#333 }
+
+/* HORIZONTALE GAP schaalt met breedte+hoogte
+   - CSS route: cqw/cqh
+   - JS route: --gap-dyn wordt gezet; wint als aanwezig */
+.pc-grid{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  gap: var(--gap-dyn, clamp(2px, calc(12px - 1.10cqw - 0.50cqh), 12px));
+  align-items:end;
+}
+
+.pc-col{
+  display:grid;
+  grid-template-rows: var(--pill-h) auto; /* pil, maand */
+  row-gap: var(--axis-gap);
+  align-items:end;
+  text-align:center;
+  min-width:36px;
+  overflow:visible;
+}
+
+.pc-month{ font-size:12px; color:#444; }
+
+/* pil */
+.pill{ position:relative; height:var(--pill-h) }
+.pill .fill{
+  position:absolute;
+  left:var(--bar-side); right:var(--bar-side);
+  top:50%; height:0%;
+  border-radius:999px; background:var(--pos); z-index:0;
+}
+
+/* labels exact boven/onder rand, gecentreerd */
+.mark{
+  position:absolute; left:50%;
+  font-size:12px; font-weight:700; font-variant-numeric:tabular-nums;
+  white-space:nowrap; line-height:var(--lh); color:#222;
+  pointer-events:none; z-index:1;
+  transform:translateX(-50%); /* Y in px via JS */
+  text-align:center;
+}
+.mark.up{   color:var(--pos) }   /* ACT kleur */
+.mark.down{ color:var(--neg) }   /* ACT kleur */
+.mark.comp{ color:#111 }         /* COMP altijd zwart */
+
+@media (max-width:620px){
+  :root{ --axis-gap:14px }
+}

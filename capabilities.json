@@ -1,0 +1,145 @@
+{
+  "dataRoles": [
+    { "name": "category", "displayName": "Category", "kind": "Grouping" },
+    { "name": "actual", "displayName": "Actual", "kind": "Measure" },
+    { "name": "comparison", "displayName": "Comparison", "kind": "Measure" }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        { "category": { "min": 0, "max": 1 }, "actual": { "min": 0, "max": 1 }, "comparison": { "min": 0, "max": 6 } }
+      ],
+      "categorical": {
+        "categories": {
+          "for": { "in": "category" },
+          "dataReductionAlgorithm": { "top": { "count": 1000 } }
+        },
+        "values": {
+          "select": [
+            { "for": { "in": "actual" } },
+            { "for": { "in": "comparison" } }
+          ]
+        }
+      }
+    }
+  ],
+  "objects": {
+    "fontSettings": {
+      "displayName": "Font Settings",
+      "properties": {
+        "valueFormat": {
+          "displayName": "Value Format",
+          "type": { "enumeration": [
+            { "displayName": "Auto (K, M, B)", "value": "auto" },
+            { "displayName": "Full Number", "value": "full" },
+            { "displayName": "Thousands (K)", "value": "thousands" },
+            { "displayName": "Millions (M)", "value": "millions" },
+            { "displayName": "Billions (B)", "value": "billions" }
+          ]}
+        }
+      }
+    },
+    "actualSettings": {
+      "displayName": "Actual Value",
+      "properties": {
+        "actualFontSize": {
+          "displayName": "Font Size",
+          "type": { "numeric": true }
+        },
+        "actualFontColor": {
+          "displayName": "Font Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "actualUseCustomName": {
+          "displayName": "Custom Name",
+          "type": { "bool": true }
+        },
+        "actualCustomName": {
+          "displayName": "Custom Name",
+          "type": { "text": true }
+        }
+      }
+    },
+    "comparisonSettings": {
+      "displayName": "Comparison",
+      "properties": {
+        "targetFontSize": {
+          "displayName": "Font Size",
+          "type": { "numeric": true }
+        },
+        "targetFontColor": {
+          "displayName": "Font Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "targetUseCustomName": {
+          "displayName": "Custom Name",
+          "type": { "bool": true }
+        },
+        "targetCustomName": {
+          "displayName": "Custom Name",
+          "type": { "text": true }
+        }
+      }
+    },
+    "rangeSettings": {
+      "displayName": "Range Colors",
+      "properties": {
+        "rangeGoodColor": {
+          "displayName": "Good Range Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "rangeSatisfactoryColor": {
+          "displayName": "Satisfactory Range Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "rangePoorColor": {
+          "displayName": "Poor Range Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "targetColor": {
+          "displayName": "Target Color",
+          "type": { "fill": { "solid": { "color": {} } } }
+        },
+        "showTargetLine": {
+          "displayName": "Show Target Line",
+          "type": { "bool": true }
+        },
+        "showRangeLabels": {
+          "displayName": "Show Range Labels",
+          "type": { "bool": true }
+        }
+      }
+    },
+    "layoutSettings": {
+      "displayName": "Layout",
+      "properties": {
+        "layoutSpacing": {
+          "displayName": "Spacing",
+          "type": { "numeric": true }
+        },
+        "layoutPadding": {
+          "displayName": "Padding",
+          "type": { "numeric": true }
+        },
+        "layoutTopSpacing": {
+          "displayName": "Top Spacing",
+          "type": { "numeric": true }
+        },
+        "layoutRowGap": {
+          "displayName": "Row Gap",
+          "type": { "numeric": true }
+        },
+        "layoutBarHeight": {
+          "displayName": "Bar Height",
+          "type": { "numeric": true }
+        }
+      }
+    }
+  },
+  "privileges": [
+    { "name": "LocalStorage" },
+    { "name": "ExportContent" }
+  ],
+  "supportsEmptyDataView": true,
+  "supportsHighlight": true
+}

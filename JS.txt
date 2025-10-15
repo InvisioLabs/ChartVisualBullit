@@ -1,0 +1,175 @@
+// ----- DATA -----
+const data = [
+  { m:"Jan", act:1190, comp:1680 },
+  { m:"Feb", act: 980, comp:1100 },
+  { m:"Mrt", act:1400, comp:1200 },
+  { m:"Apr", act:1050, comp:1300 },
+  { m:"Mei", act:1500, comp:1100 },
+  { m:"Jun", act: 900, comp:1200 },
+  { m:"Jul", act:1230, comp:1220 },
+  { m:"Aug", act:1000, comp:1250 },
+  { m:"Sep", act:1320, comp:1200 },
+  { m:"Okt", act: 950, comp:1150 },
+  { m:"Nov", act:1800, comp:1300 },
+  { m:"Dec", act:1000, comp:1280 },
+];
+
+// ----- HELPERS -----
+const pf = new Intl.NumberFormat('nl-NL',{ style:'percent', minimumFractionDigits:1, maximumFractionDigits:1 });
+
+function fmtAbbr(n){
+  const s = n < 0 ? "-" : "";
+  let v = Math.abs(n), suf = "";
+  if (v >= 1e9) { v/=1e9; suf="B"; }
+  else if (v >= 1e6) { v/=1e6; suf="M"; }
+  else if (v >= 1e3) { v/=1e3; suf="K"; }
+  else { return s + Math.round(v); }
+  const dec = v < 10 ? 1 : 0;
+  return s + v.toFixed(dec).replace(/\.0$/,"") + suf;
+}
+function cssPx(name, fb){
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v.endsWith('px') ? parseFloat(v) : (v ? parseFloat(v) : fb);
+}
+
+// ----- STATE (safe refs) -----
+let chartEl = null, gridEl = null;
+
+function initRefs(){
+  chartEl = document.getElementById('chart') || document.querySelector('.pc') || null;
+  gridEl  = document.getElementById('pc-grid') || (chartEl && chartEl.querySelector('.pc-grid')) || null;
+}
+
+function updateGapDyn(){
+  if (!chartEl) return;
+  const r = chartEl.getBoundingClientRect();
+  let gap = 12 - (r.width/100) - (r.height/200);
+  gap = Math.max(2, Math.min(12, gap));
+  chartEl.style.setProperty('--gap-dyn', `${gap}px`);
+}
+
+// ----- RENDER -----
+function render(){
+  if (!chartEl || !gridEl) return;
+
+  gridEl.innerHTML = '';
+
+  // globale y-schaal
+  const vals = data.flatMap(d => [d.act, d.comp]);
+  let vMin = Math.min(...vals), vMax = Math.max(...vals);
+  if (vMin === vMax) { vMin -= 1; vMax += 1; }
+  const range = vMax - vMin;
+
+  const LH  = cssPx('--lh', 14);
+  const GAP = cssPx('--lbl-gap', 12);
+  const AXG = cssPx('--axis-gap', 18);
+  const PAD = 2;
+  const MIN_FILL = 8;
+
+  data.forEach(d => {
+    const hi = Math.max(d.act, d.comp);
+    const lo = Math.min(d.act, d.comp);
+    const up   = d.act > d.comp;
+    const down = d.act < d.comp;
+
+    const col   = document.createElement('div'); col.className = 'pc-col';
+    const pill  = document.createElement('div'); pill.className = 'pill';
+    const month = document.createElement('div'); month.className = 'pc-month'; month.textContent = d.m;
+
+    col.append(pill, month);
+    gridEl.appendChild(col);
+
+    // hoogte veilig bepalen
+    const H = pill.clientHeight || pill.getBoundingClientRect().height;
+
+    // posities in px
+    let topPx = (vMax - hi) / range * H;
+    let botPx = (vMax - lo) / range * H;
+
+    // ruimte voor label-stacks (bars mogen krimpen)
+    const needTop = GAP + 2*LH;   // act + abs + %
+    const needBot = AXG + 2*LH;   // hou ruimte boven category
+
+    if (up || !down) { const minTop = PAD + needTop; if (topPx < minTop) topPx = minTop; }
+    if (down || !up) { const maxBot = H - PAD - needBot; if (botPx > maxBot) botPx = maxBot; }
+
+    if (botPx - topPx < MIN_FILL){
+      const deficit = MIN_FILL - (botPx - topPx);
+      const roomTop = topPx - (PAD + needTop);
+      const takeTop = Math.min(deficit/2, Math.max(0, roomTop));
+      topPx -= takeTop;
+      const roomBot = (H - PAD - needBot) - botPx;
+      botPx += Math.min(deficit - takeTop, Math.max(0, roomBot));
+    }
+
+    topPx = Math.max(PAD, Math.min(topPx, H - PAD - MIN_FILL));
+    botPx = Math.max(topPx + MIN_FILL, Math.min(botPx, H - PAD));
+
+    // pil
+    const fill = document.createElement('div');
+    fill.className = 'fill';
+    fill.style.top    = `${topPx}px`;
+    fill.style.height = `${botPx - topPx}px`;
+    fill.style.background = up ? 'var(--pos)' : down ? 'var(--neg)' : '#9aa3ab';
+    pill.appendChild(fill);
+
+    // helper
+    const mk = (cls, yPx, txt) => {
+      const el = document.createElement('div');
+      el.className = `mark ${cls}`;
+      el.style.top = `${yPx}px`;
+      el.textContent = txt;
+      return el;
+    };
+
+    // COMP altijd zwart op eigen rand
+    const compAtTop = (d.comp === hi);
+    const compY = compAtTop ? (topPx - GAP) : botPx;
+    pill.appendChild(mk('comp', compY, fmtAbbr(d.comp)));
+
+    // deltas
+    const dAbs = Math.abs(d.act - d.comp);
+    const dPct = d.comp === 0 ? 0 : Math.abs((d.act - d.comp)/Math.abs(d.comp));
+
+    if (up){
+      const y = topPx - GAP;
+      pill.append(
+        mk('up', y,          fmtAbbr(d.act)),
+        mk('up', y - LH,     fmtAbbr(dAbs)),
+        mk('up', y - 2*LH,   pf.format(dPct))
+      );
+    } else if (down){
+      let y = botPx;
+      const maxY = H - 2;
+      const overflow = Math.max(0, (y + 2*LH) - maxY);
+      y -= overflow;
+      pill.append(
+        mk('down', y,        fmtAbbr(d.act)),
+        mk('down', y + LH,   fmtAbbr(dAbs)),
+        mk('down', y + 2*LH, pf.format(dPct))
+      );
+    } else {
+      const y = topPx - GAP;
+      pill.append(
+        mk('comp', y,        fmtAbbr(d.act)),
+        mk('comp', y - LH,   fmtAbbr(0)),
+        mk('comp', y - 2*LH, pf.format(0))
+      );
+    }
+  });
+}
+
+// ----- BOOTSTRAP (safe) -----
+function start(){
+  initRefs();
+  if (!chartEl || !gridEl) return; // geen DOM aanwezig
+  updateGapDyn();
+  render();
+  addEventListener('resize', () => { updateGapDyn(); render(); });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', start);
+} else {
+  start();
+}

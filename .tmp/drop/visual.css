@@ -1,0 +1,84 @@
+/*!********************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ../../../AppData/Roaming/npm/node_modules/powerbi-visuals-tools/node_modules/css-loader/dist/cjs.js!../../../AppData/Roaming/npm/node_modules/powerbi-visuals-tools/node_modules/less-loader/dist/cjs.js??ruleSet[1].rules[3].use[2]!./style/visual.less ***!
+  \********************************************************************************************************************************************************************************************************************************************************************/
+.landing-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 5px;
+  background: #fff;
+  gap: 8px;
+}
+.landing-button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.landing-logo {
+  width: 100%;
+  height: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.landing-logo-image {
+  width: 100%;
+  height: auto;
+  max-width: 95%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.landing-doc-button {
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #00a6ff;
+  color: #fff;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .landing-doc-button {
+    background: #00a6ff;
+    color: #041a25;
+    outline: 2px solid #041a25;
+  }
+}
+.button-main-text {
+  font-weight: 600;
+}
+.button-sub-text {
+  font-size: 8px;
+}
+.data-preview {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  color: #323130;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.data-preview__heading {
+  font-weight: 600;
+  font-size: 13px;
+}
+.data-preview__row,
+.data-preview__measure {
+  display: flex;
+  gap: 6px;
+}
+.data-preview__label {
+  font-weight: 600;
+}
+.data-preview__value {
+  word-break: break-word;
+}
+
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoidmlzdWFsLmNzcyIsIm1hcHBpbmdzIjoiOzs7QUFBQTtFQUNFO0VBQWM7RUFBdUI7RUFBb0I7RUFDekQ7RUFBYTtFQUFZO0VBQWE7RUFDdEM7QUNPRjtBREpBO0VBQ0U7RUFBYztFQUF3QjtBQ1F4QztBRExBO0VBQ0U7RUFBWTtFQUNaO0VBQ0E7RUFBYztFQUFvQjtBQ1VwQztBRFBBO0VBQ0U7RUFBWTtFQUNaO0VBQWU7RUFDZjtBQ1dGO0FEUkE7RUFDRTtFQUFpQjtFQUNqQjtFQUFvQjtFQUFZO0VBQ2hDO0VBQWdCO0VBQ2hCO0FDY0Y7QURaQTtFQUNFO0lBQXFCO0lBQW9CO0lBQWU7RUNpQnhEO0FBQ0Y7QURmQTtFQUFvQjtBQ2tCcEI7QURqQkE7RUFBbUI7QUNvQm5CO0FBbkRBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7QUFxREY7QUFsREE7RUFDRTtFQUNBO0FBb0RGO0FBakRBOztFQUVFO0VBQ0E7QUFtREY7QUFoREE7RUFDRTtBQWtERjtBQS9DQTtFQUNFO0FBaURGIiwic291cmNlcyI6WyJ3ZWJwYWNrOi8vQnVsbGV0Q2hhcnQyREQzNTg0OUIxNjI0MTE0OTQ0NDExNkJEQTNBMjlCNl9ERUJVRy8uL3N0eWxlL2xhbmRpbmcubGVzcyIsIndlYnBhY2s6Ly9CdWxsZXRDaGFydDJERDM1ODQ5QjE2MjQxMTQ5NDQ0MTE2QkRBM0EyOUI2X0RFQlVHLy4vc3R5bGUvdmlzdWFsLmxlc3MiXSwic291cmNlc0NvbnRlbnQiOlsiLmxhbmRpbmctcGFnZSB7XG4gIGRpc3BsYXk6ZmxleDsgZmxleC1kaXJlY3Rpb246Y29sdW1uOyBhbGlnbi1pdGVtczpjZW50ZXI7IGp1c3RpZnktY29udGVudDpjZW50ZXI7XG4gIGhlaWdodDoxMDAlOyB3aWR0aDoxMDAlOyBwYWRkaW5nOjVweDsgYmFja2dyb3VuZDojZmZmO1xuICBnYXA6OHB4O1xufVxuXG4ubGFuZGluZy1idXR0b24tY29udGFpbmVyIHtcbiAgZGlzcGxheTpmbGV4OyBqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyOyB3aWR0aDoxMDAlO1xufVxuXG4ubGFuZGluZy1sb2dvIHsgXG4gIHdpZHRoOjEwMCU7IGhlaWdodDphdXRvOyBcbiAgZmxleDoxO1xuICBkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsganVzdGlmeS1jb250ZW50OmNlbnRlcjtcbn1cblxuLmxhbmRpbmctbG9nby1pbWFnZSB7XG4gIHdpZHRoOjEwMCU7IGhlaWdodDphdXRvO1xuICBtYXgtd2lkdGg6OTUlOyBtYXgtaGVpZ2h0OjEwMCU7XG4gIG9iamVjdC1maXQ6Y29udGFpbjtcbn1cblxuLmxhbmRpbmctZG9jLWJ1dHRvbiB7XG4gIHBhZGRpbmc6MnB4IDRweDsgYm9yZGVyLXJhZGl1czozcHg7XG4gIGJhY2tncm91bmQ6IzAwYTZmZjsgY29sb3I6I2ZmZjsgYm9yZGVyOm5vbmU7XG4gIGZvbnQtc2l6ZToxMHB4OyBjdXJzb3I6cG9pbnRlcjtcbiAgd2hpdGUtc3BhY2U6bm93cmFwO1xufVxuQG1lZGlhIChwcmVmZXJzLWNvbnRyYXN0OiBtb3JlKSwgKGZvcmNlZC1jb2xvcnM6IGFjdGl2ZSl7XG4gIC5sYW5kaW5nLWRvYy1idXR0b257IGJhY2tncm91bmQ6IzAwYTZmZjsgY29sb3I6IzA0MWEyNTsgb3V0bGluZToycHggc29saWQgIzA0MWEyNSB9XG59XG5cbi5idXR0b24tbWFpbi10ZXh0IHsgZm9udC13ZWlnaHQ6NjAwOyB9XG4uYnV0dG9uLXN1Yi10ZXh0IHsgZm9udC1zaXplOjhweDsgfVxuIiwiQGltcG9ydCBcImxhbmRpbmcubGVzc1wiO1xuXG4uZGF0YS1wcmV2aWV3IHtcbiAgZm9udC1mYW1pbHk6IFwiU2Vnb2UgVUlcIiwgQXJpYWwsIHNhbnMtc2VyaWY7XG4gIGZvbnQtc2l6ZTogMTJweDtcbiAgY29sb3I6ICMzMjMxMzA7XG4gIHBhZGRpbmc6IDEycHg7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGdhcDogOHB4O1xufVxuXG4uZGF0YS1wcmV2aWV3X19oZWFkaW5nIHtcbiAgZm9udC13ZWlnaHQ6IDYwMDtcbiAgZm9udC1zaXplOiAxM3B4O1xufVxuXG4uZGF0YS1wcmV2aWV3X19yb3csXG4uZGF0YS1wcmV2aWV3X19tZWFzdXJlIHtcbiAgZGlzcGxheTogZmxleDtcbiAgZ2FwOiA2cHg7XG59XG5cbi5kYXRhLXByZXZpZXdfX2xhYmVsIHtcbiAgZm9udC13ZWlnaHQ6IDYwMDtcbn1cblxuLmRhdGEtcHJldmlld19fdmFsdWUge1xuICB3b3JkLWJyZWFrOiBicmVhay13b3JkO1xufVxuIl0sIm5hbWVzIjpbXSwic291cmNlUm9vdCI6IiJ9*/
